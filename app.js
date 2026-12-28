@@ -29,12 +29,12 @@ const embed=v=>{const f=el('iframe');f.src='https://www.youtube-nocookie.com/emb
 const show=(v,b)=>{[...bar.children].forEach(x=>x.classList.toggle('on',x===b));const u='https://youtu.be/'+v[1];yt.replaceChildren(link(u,'ext',T.yt+' ↗',true));
 const a=link(u,'poster',null,true);a.title=T.yt;a.append(pic(v,'hero'));if(location.protocol!=='file:')a.onclick=e=>{e.preventDefault();embed(v)};box.replaceChildren(a)};
 s.v.forEach(v=>{const same=s.v.filter(x=>x[0]===v[0]),b=el('button');b.append(pic(v),el('span',null,vname(v)+(same.length>1?' '+(same.indexOf(v)+1):'')));b.onclick=()=>show(v,b);bar.append(b)});
-if(s.v.length){left.append(box,yt,bar);const k=Math.max(0,s.v.indexOf(main(s)));show(s.v[k],bar.children[k])}else left.append(el('p',null,T.nov));
+if(s.v.length){left.append(box,yt);bar.classList.toggle('many',s.v.length>5);cols.append(bar);const k=Math.max(0,s.v.indexOf(main(s)));show(s.v[k],bar.children[k])}else{left.append(el('p',null,T.nov));cols.classList.add('solo')}
 if(s.r)left.append(link('https://www.biblegateway.com/passage/?search='+encodeURIComponent(s.re)+'&version='+(Z?'CUV':'WEB'),'big',T.read,true));
 const o=el('section','outline');o.append(el('h3','rule',T.outline));let L=Z?s.z:s.e;
 if(!Z&&L.length<s.z.length*0.4){o.append(el('p','meta','The outline for this Sunday is mainly in Chinese.'));L=s.z}
 if(!L.length)o.append(el('p',null,T.nooutline));
-L.forEach(t=>o.append(el('p',/^([一二三四五六七八九十]+[、.]|[IVX]+\.|\d\.|引言|結[語論]|Introduction|Conclusion|帶回家|Questions)/.test(t)?'head':'line',t)));cols.append(o)}
+L.forEach(t=>o.append(el('p',/^([一二三四五六七八九十]+[、.]|[IVX]+\.|\d\.|引言|結[語論]|Introduction|Conclusion|帶回家|Questions)/.test(t)?'head':'line',t)));left.insertBefore(o,left.querySelector('.big'))}
 function route(){const h=location.hash.slice(1);$.replaceChildren();const pg=/^d/.test(h)?'day':/^m\d/.test(h)?'month':/^y\d/.test(h)?'year':'home';document.body.className='is-'+pg;document.getElementById('lang').href=(Z?'en.html':'index.html')+location.hash;
 const s=h[0]==='d'&&DATA.find(x=>x.d===h.slice(1));if(s)service(s);else if(/^m\d{4}-\d\d$/.test(h))month(h.slice(1));else if(/^y\d{4}$/.test(h))year(h.slice(1));else home();window.scrollTo(0,0)}
 let big=0;try{big=+localStorage.getItem('size')||0}catch(e){}
