@@ -1,7 +1,7 @@
 const Z=document.documentElement.lang.startsWith('zh'),$=document.getElementById('app'),
 T=Z?{home:'首頁',pick:'選擇年份',latest:'最新主日',search:'搜尋日期、講題或經文',m:m=>m+'月',none:'找不到符合的主日',cancel:'崇拜取消',read:'閱讀經文（和合本）',outline:'講道大綱',nooutline:'這個主日沒有講道大綱。',yt:'在 YouTube 觀看',nov:'沒有影片'}
 :{home:'Home',pick:'Choose a year',latest:'Latest Sunday',search:'Search date, title or scripture',m:m=>['January','February','March','April','May','June','July','August','September','October','November','December'][m-1],none:'No matching Sunday',cancel:'Service cancelled',read:'Read the passage (WEB)',outline:'Sermon outline',nooutline:'No sermon outline for this Sunday.',yt:'Watch on YouTube',nov:'No video'},
-V={'影片':'Video','聖歌隊獻詩':'Choir Anthem','獻詩・獻樂':'Anthem & Offering Music','讀經・啟應':'Scripture Reading','完整崇拜':'Full Service','受難日禮拜':'Good Friday Service','禱告':'Prayer','敬拜讚美':'Praise','講道':'Sermon','禱告・敬拜讚美':'Prayer & Praise','敬拜讚美＋講道':'Praise & Sermon'};
+V={'影片':'Video','主日禮拜':'Worship Service','聖禮':'Sacrament','講台分享':'Pulpit Sharing','聖歌隊獻詩':'Choir Anthem','獻詩・獻樂':'Anthem & Offering Music','讀經・啟應':'Scripture Reading','完整崇拜':'Full Service','受難日禮拜':'Good Friday Service','禱告':'Prayer','敬拜讚美':'Praise','講道':'Sermon','禱告・敬拜讚美':'Prayer & Praise','敬拜讚美＋講道':'Praise & Sermon'};
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const link=(href,cls,text,out)=>{const a=el('a',cls,text);a.href=href;if(out){a.target='_blank';a.rel='noopener'}return a};
 const date=s=>s.d.slice(5).replace('-','/'),title=s=>s.x?T.cancel:(Z?s.t:s.te),vname=v=>Z?v[0]:V[v[0]]||v[0];
